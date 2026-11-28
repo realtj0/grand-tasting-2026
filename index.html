@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Tasting 2026 : ma sélection</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1d1a18;--mut:#6f6760;--line:#e6dfd5;--p1:#8c1c2c;--p2:#b9770e;--ok:#2f6b4a;--chip:#f0eae0}
+@media (prefers-color-scheme:dark){:root{--bg:#171413;--card:#211d1b;--ink:#f1ebe4;--mut:#a39a90;--line:#35302c;--p1:#d9506a;--p2:#e0a53c;--ok:#6fbf93;--chip:#2a2522}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 14px 8px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font:600 19px/1.2 Georgia,serif;margin:0 0 2px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tab{flex:1;padding:9px 6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:8px 14px 80px}
+.count{color:var(--mut);font-size:12.5px;margin:6px 0}
+.grp{font:600 13px/1 Georgia,serif;letter-spacing:.04em;text-transform:uppercase;margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:6px}
+.row.p1{border-left:4px solid var(--p1)}.row.p2{border-left:4px solid var(--p2)}
+.row.seen{opacity:.5}.row.seen .nm{text-decoration:line-through}
+.stand{flex:none;width:54px;text-align:center;font-variant-numeric:tabular-nums}
+.stand b{display:block;font-size:17px;line-height:1.1}
+.stand span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.info{flex:1;min-width:0}
+.nm{font-weight:600;color:var(--ink);text-decoration:none;display:block;overflow-wrap:anywhere}
+.rg{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.rvf{display:block;color:var(--p2);font-size:12px;font-weight:600}.rvf0{display:block;color:var(--mut);font-size:11.5px;font-style:italic}
+.planwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:72vh}.planwrap svg{display:block;min-width:100%}
+.hall{fill:var(--chip);stroke:none}.hall.h2{fill:none;stroke-dasharray:4 4}.zl{font:700 15px sans-serif;fill:var(--mut);letter-spacing:.05em}.zl.s{font-size:11px}
+.dot{fill:var(--mut);opacity:.45}.dn{font:6px sans-serif;fill:var(--mut);opacity:.7}.arr{fill:none;stroke:var(--ink);stroke-width:3}
+.route{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:7 4;opacity:.85}
+.st{cursor:pointer}.hit{fill:transparent}.st.sel .dot{fill:var(--ink);opacity:1;r:5px}.pick{border:2px solid var(--ink);border-radius:10px;padding:0 8px 4px;margin-top:8px}
+.seg .zb{width:46px;height:40px;font-size:20px;font-weight:700;padding:0}
+.mk{cursor:pointer}.mk circle{stroke:#fff;stroke-width:1.5}.mk.p1 circle{fill:var(--p1)}.mk.p2 circle{fill:var(--p2)}.mk.seen circle{fill:var(--ok);opacity:.55}.mk.off circle{opacity:.45}.mk.sel circle{stroke:var(--ink);stroke-width:3}.mk text{font:700 9px sans-serif;fill:#fff;pointer-events:none}
+.row.hl{outline:2px solid var(--ink)}.bd{font-size:11px;font-weight:700;color:#fff;border-radius:4px;padding:1px 5px}.bd.b1{background:var(--p1)}.bd.b2{background:var(--p2)}
+.btns{flex:none;display:flex;gap:5px}
+.b{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.b.on1{background:var(--p1);border-color:var(--p1);color:#fff}
+.b.on2{background:var(--p2);border-color:var(--p2);color:#fff}
+.b.onv{background:var(--ok);border-color:var(--ok);color:#fff}
+.empty{padding:28px 12px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:10px;margin-top:12px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{padding:7px 10px;border:0;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lnk{background:none;border:0;color:var(--mut);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:6px}
+#sync{font-size:11.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Grand Tasting 2026 : ma sélection</h1>
+  <div class="tabs">
+    <button class="tab" id="tAll" aria-pressed="true">Exposants</button>
+    <button class="tab" id="tSel" aria-pressed="false">Ma sélection</button>
+    <button class="tab" id="tPlan" aria-pressed="false">Plan</button>
+  </div>
+  <div id="filters">
+    <input type="search" id="q" placeholder="Rechercher un exposant ou un stand" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+</div></header>
+<main><div class="wrap" id="list"></div></main>
+<script>
+const REG={LA:"Languedoc",BG:"Bourgogne",AV:"Autour du vin",CH:"Champagne",BX:"Bordeaux",IT:"Italie",RH:"Vallée du Rhône",AL:"Alsace",LO:"Vallée de la Loire",PR:"Provence",BJ:"Beaujolais",MO:"Vins du monde",SO:"Sud-Ouest",JU:"Jura",RO:"Roussillon",SA:"Sans alcool",BD:"Sélection B+D"};
+const ORDER=["AL","BJ","BX","BG","CH","JU","LA","PR","RO","SO","LO","RH","MO","IT","SA","AV","BD"];
+// emplacement|région|nom|fiche
+const RAW=`S59|LA|Abbotts & Delaunay|abbotts-delaunay
+S33|BG|Albert Bichot|albert-bichot
+S66|AV|Aveine|aveine
+S85|CH|Ayala|ayala
+S26|BX|Baron Philippe de Rothschild|mouton-cadet
+S302|BX|Barton Family Wines|chateau-langoa-barton
+E88|IT|Berlucchi|berlucchi
+S16|CH|Besserat De Bellefon|besserat-de-bellefon
+S65|CH|Boizel|boizel
+S80|CH|Bollinger|bollinger
+S17|BX|Borie-Manoux|borie-manoux
+S245|BG|Bouchard Père et Fils|bouchard-pere-et-fils
+S279|RH|Brotte|brotte
+E88|IT|Caccia Al Piano|caccia-al-piano
+E88|IT|Cantina Terlano|cantina-terlano
+E88|IT|Cantine Madonna Delle Grazie|madonna-delle-grazie
+E88|IT|Castello Di Meleto|castello-di-meleto
+T220|LA|Castelmaure|castelmaure
+S53|BG|Cave de Lugny|cave-de-lugny-laurore
+T221|AL|Cave de Ribeauvillé|cave-de-ribeauville
+S10|RH|Cave de Tain|cave-de-tain
+S45|BG|Cave des Hautes-Côtes, Nuiton-Beaunoy|cave-des-hautes-cotes-nuiton-beaunoy
+E88|IT|Ceretto|ceretto
+S69|CH|Champagne André Bergere|champagne-andre-bergere
+S18|CH|Champagne Brimoncourt|champagne-brimoncourt
+S6|CH|Champagne Bruno Paillard|champagne-bruno-paillard
+S252|CH|Champagne Canard-Duchêne|canard-duchene
+S73|CH|Champagne Cattier|champagne-cattier
+S272|CH|Champagne Deutz|deutz
+S305|CH|Champagne Drappier|champagne-drappier
+S285|CH|Champagne Edouard Duval|champagne-edouard-duval
+S56|CH|Champagne Esterlin|champagne-esterlin
+S39|CH|Champagne Frèrejean Frères|champagne-frerejean-freres
+T222|CH|Champagne Gimonnet-Gonet|champagne-gimonnet-gonet
+S262|CH|Champagne Gosset|champagne-gosset
+S239|CH|Champagne Henriot|champagne-henriot
+S311|CH|Champagne Jacquesson|champagne-jacquesson
+S274|CH|Champagne Lallier|lallier
+S67|CH|Champagne Lanson|champagne-lanson
+S49|CH|Champagne Laurent-Perrier|champagne-laurent-perrier
+S58|CH|Champagne Legras & Haas|champagne-legras-haas
+S63|CH|Champagne Lenoble|champagne-a-r-lenoble
+S257|CH|Champagne Lombard|champagne-lombard
+S75|CH|Champagne Louis Roederer|champagne-louis-roederer
+S280|CH|Champagne Mailly Grand Cru|champagne-mailly-grand-cru
+S52|CH|Champagne Mandois|champagne-mandois
+S43|CH|Champagne Pannier|champagne-pannier
+S204|CH|Champagne Pommery|champagne-pommery
+S47|CH|Champagne Sophie Cossy|champagne-sophie-cossy
+S260|CH|Champagne Taittinger|taittinger
+S42|CH|Champagne Thiénot|champagne-thienot
+S237|CH|Champagne Tsarine|champagne-tsarine
+S254|CH|Champagne Vaucelle|champagne-vaucelle
+S25|CH|Charles Heidsieck|charles-heidsieck
+S36|BX|Château Bélair-Monange|chateau-belair-monange
+S20|BX|Château Bellefont-Belcier|chateau-bellefont-belcier
+S46|BX|Château Beychevelle|chateau-beychevelle
+S76|BX|Château Cantemerle|chateau-cantemerle
+S1|BX|Château Climens|chateau-climens
+S23|BX|Château Coutet|chateau-coutet
+S203|BX|Château Dauzac|chateau-dauzac
+T227|RH|Château de Bacchus|chateau-de-bacchus
+S44|LO|Château de Brézé|chateau-de-breze
+T217/218|PR|Château de Calavon|chateau-de-calavon
+S32|BG|Château de Chamirey|chateau-de-chamirey
+S261|BJ|Château de La Chaize|chateau-de-la-chaize
+S38|BX|Château de La Dauphine|chateau-de-la-dauphine
+S242|RH|Château de la Gardine|chateau-de-la-gardine
+S32|LA|Château De Lascaux|chateau-de-lascaux
+S74|BG|Château de Marsannay|chateau-de-marsannay
+S74|BG|Château de Meursault|chateau-de-meursault
+S312|RH|Château de Nalys|chateau-de-nalys
+S77|BX|Château de Pez|chateau-de-pez
+S28|BG|Château de Pommard|chateau-de-pommard
+S240|BX|Château de Pressac|chateau-de-pressac
+S71|BX|Château de Sales|chateau-de-sales
+S284|LO|Château de Sancerre|chateau-de-sancerre
+T214|PR|Château de Sannes|chateau-de-sannes
+S15|BX|Château de Sours|chateau-de-sours
+S6|PR|Château des Sarrins|chateau-des-sarrins
+S206|BX|Château Giscours|chateau-giscours
+S76|BX|Château Grand Corbin|chateau-grand-corbin
+S20|BX|Château Grand Corbin-Despagne|chateau-grand-corbin-despagne
+S206|BX|Château Haut Bailly|chateau-haut-bailly
+S301|LA|Château l'Hospitalet, Gérard Bertrand|chateau-lhospitalet-gerard-bertrand
+S48|PR|Château La Coste|chateau-la-coste
+S61|BX|Château La Fleur de Boüard|chateau-la-fleur-de-bouard
+S36|BX|Château La Fleur-Pétrus|chateau-la-fleur-petrus
+S41|BX|Château La Marzelle|chateau-la-marzelle
+S21|RH|Château La Nerthe|chateau-la-nerthe
+S12|BX|Château Lafon-Rochet|chateau-lafon-rochet
+S68|BX|Château Lagrange|chateau-lagrange
+S267|BX|Château Lascombes|chateau-lascombes
+S249|BX|Château Léoville Poyferré|chateau-leoville-poyferre
+S304|BX|Château Léoville-Las Cases|chateau-leoville-las-cases
+T208|MO|Château Mercian|chateau-mercian
+S308|SO|Château Montus, Château Bouscassé|chateau-bouscasse
+S266|MO|Château Mukhrani|chateau-mukhrani
+S34|BX|Château Patache d'Aux|chateau-patache-daux
+S12|BX|Château Pédesclaux|chateau-pedesclaux
+S310|BX|Château Pichon Baron|chateau-pichon-baron
+S77|BX|Château Pichon Longueville Comtesse de Lalande|chateau-pichon-longueville-comtesse-de-lalande
+S56|BX|Château Roylland|chateau-roylland
+S23|BX|Château Suduiraut|chateau-suduiraut
+T212|BX|Château Tour des Termes|chateau-tour-des-termes-2
+S243|BX|Châteaux Boyd-Cantenac|chateau-boyd-cantenac
+S222 bis|PR|Clos des B|clos-des-b
+S38|LA|Clos des Reboussiers|clos-des-reboussiers
+S244|RH|Clos Saint-Jean|clos-saint-jean-2
+S24|PR|Clos Sainte Magdeleine|clos-sainte-magdeleine
+S259|RH|Côtes du Rhône & Crus|inter-rhone
+S64|RH|Dauvergne et Ranvier|dauvergne-ranvier
+S250|CH|De Saint-Gall|de-saint-gall
+S61|RH|Domaine André Brunel|les-cailloux-vignobles-lucien-andre-brunel
+S250|BG|Domaine Anne et Hervé Sigaut|domaine-anne-et-herve-sigaut
+T223|BG|Domaine Belleville|domaine-belleville
+T210|BG|Domaine Bertagna|domaine-bertagna
+T234|BG|Domaine Bertrand, Catarina & Raphaël|domaine-bertrand-catarina-raphael
+S84|BG|Domaine Chanson|domaine-chanson
+S216 bis|LO|Domaine Charles Joguet|domaine-charles-joguet
+T215|LO|Domaine Claude Riffault|domaine-claude-riffault
+S243|LA|Domaine d'Aigues Belles|domaine-daigues-belles
+S5|MO|Domaine Dameiyong|domaine-dameiyong
+S202|BX|Domaine de Chevalier|domaine-de-chevalier-2
+T225|RH|Domaine de l'Odylée|domaine-de-lodylee
+S29|RH|Domaine de la Barroche|domaine-de-la-barroche
+S203|PR|Domaine de la Bégude|domaine-de-la-begude
+T213|LA|Domaine de La Cendrillon|domaine-la-cendrillon
+T228|LO|Domaine de la Chapelle|domaine-de-la-chapelle-domaine-jourdan
+T229|PR|Domaine de La Croix|domaine-de-la-croix
+S37|RH|Domaine de la Solitude|domaine-de-la-solitude
+S306|LO|Domaine De La Taille Aux Loups|domaine-de-la-taille-aux-loups
+S24|PR|Domaine de Terrebrune|domaine-de-terrebrune
+S241|CH|Domaine De Venoge|domaine-de-venoge
+T216|PR|Domaine des Bergeries de Haute-Provence|domaine-des-bergeries-de-haute-provence
+S247|RH|Domaine des Bosquets|domaine-des-bosquets
+S238|LO|Domaine Des Closiers|domaine-des-closiers
+S5|MO|Domaine des Glaciers|domaine-des-glaciers
+S55|LO|Domaine des Hauts-Baigneux|domaine-des-hauts-baigneux
+S32|BG|Domaine des Perdrix|domaine-des-perdrix
+T217/218|RH|Domaine du Pavillon|domaine-du-pavillon
+T209|JU|Domaine du Pélican|domaine-du-pelican
+T219|LO|Domaine Éric Chevalier|domaine-eric-chevalier
+S30|BG|Domaine Faiveley|domaine-faiveley
+S55|LO|Domaine Grosbois|domaine-grosbois
+T236|LO|Domaine Jérémie Huchet|domaine-jeremie-huchet
+S258|LO|Domaine Joseph Mellot|domaine-joseph-mellot
+S29|RH|Domaine Julien Masquin|domaine-julien-masquin
+S13|LO|Domaine La Perrière|maisonsagetlaperriere
+S283|PR|Domaine la Rose des Vents|domaine-la-rose-des-vents
+T226|RO|Domaine Lafage|domaine-lafage
+S47|CH|Domaine Lafalise-Froissart|domaine-lafalise-froissart
+S35|BG|Domaine Laroche|domaine-laroche
+T217/218|RH|Domaine Le Jas des Papes|domaine-le-jas-des-papes
+S64|RH|Domaine Les Hautes Cances|domaine-les-hautes-cances
+S282|BG|Domaine Magnien|frederic-magnien
+S307|AL|Domaine Marcel Deiss|domaine-marcel-deiss
+T207|RH|Domaine Marcel Richaud|domaine-marcel-richaud
+S238|LO|Domaine Patrick Baudouin|domaine-patrick-baudouin
+S50|LA|Domaine Paul Mas|domaine-paul-mas
+S83|RH|Domaine St Patrice|st-patrice
+S238|LO|Domaine Teyras de Grandval|domaine-teyras-de-grandval
+T235|RH|Domaine Tour Saint Michel|domaine-tour-saint-michel
+S303|AL|Domaine Valentin Zusslin|domaine-valentin-zusslin
+T230|MO|Domaine Vicomte Noüe-Marinič|domaine-vicomte-noue-marinic
+S86|BG|Domaine Vincent Girardin|domaine-vincent-girardin
+S79|AL|Domaine Weinbach|domaine-weinbach
+S273|BG|Domaines Auvigue|domaine-auvigue
+S273|BJ|Domaines Loron|domaines-loron
+S2|PR|Domaines Ott|domaines-ott
+S54|LO|Dumnacus Vignerons|dumnacus-vignerons
+S59|BG|Édouard Delaunay|edouard-delaunay
+E88|IT|Emiliano Falsini|emiliano-falsini
+E88|IT|Fabrizio Dionisio|fabrizio-dionisio
+S312|RH|Famille Guigal|e-guigal
+S3|AL|Famille Hugel|famille-hugel
+T211|RH|Famille Isabel Ferrando|famille-isabel-ferrando
+T233|LO|Famille Lieubeau|famille-lieubeau
+S72|RH|Famille Ravoire|famille-ravoire
+E88|IT|Fèlsina|felsina
+S255|CH|Franck Bonville|franck-bonville
+E88|IT|Franz Haas|franz-haas
+S263|JU|Fruitière Vinicole d'Arbois, Château Béthanie|fruitiere-vinicole-darbois-chateau-bethanie
+E88|IT|G.D. Vajra|g-d-vajra
+E88|IT|Galardi Terra di Lavoro|galardi-terra-di-lavoro
+E88|IT|Giacomo Fenocchio|giacomo-fenocchio
+E88|IT|Girolamo Russo|girolamo-russo
+T231|CH|Gonet Sulcova|gonet-sulcova
+S276|MO|Graham's|grahams
+S258|AL|Gustave Lorentz|gustave-lorentz
+S278|BG|Henri de Villamont|henri-de-villamont
+S81|LO|Hubert Brochard|hubert-brochard
+E88|IT|i Cacciagalli|i-cacciagalli
+S83|RH|J.Denuzière|j-denuziere
+S253|RH|Jean-Luc Colombo|jean-luc-colombo
+S36|BX|Jean-Pierre Moueix|jean-pierre-moueix
+S271|BG|Joseph Drouhin|joseph-drouhin
+S200|CH|Joseph Perrier|joseph-perrier
+S62|BG|La Chablisienne|la-chablisienne
+S82|BX|La Maison Cardinale|maison-cardinale
+E88|IT|La Ragose|la-ragose
+|BD|La Sélection Bettane+Desseauve|la-selection-bettanedesseauve
+S81|LO|Langlois|langlois
+E88|IT|Le Fraghe|le-fraghe
+S283|RH|Les Grandes Serres|les-grandes-serres
+S264|BJ|Les Vins Georges Duboeuf|les-vins-georges-duboeuf
+S70|AV|Ligne W|lignew
+E88|IT|Livio Felluga|livio-felluga
+S309|BG|Louis Latour|louis-latour
+S22|BG|Maison Brocard|jean-marc-brocard
+S60|CH|Maison Burtin|maison-burtin
+S35|BG|Maison Champy|maison-champy
+T232|SA|Maison Chavin|maison-chavin
+S57|BG|Maison Doudet-Naudin|domaine-doudet-naudin
+S34|RH|Maison Ogier|maison-ogier
+S205|CH|Maison Pompadour|maison-pompadour
+S201|BG|Maison Prosper Maufoux|maison-prosper-maufoux
+S4|MO|Maison Tinghua Jiu|tinghua-jiu
+S275|MO|Maison Zonin|italie-zonin-1821
+E88|IT|Marjan Simcic|marjan-simcic
+E88|IT|Marzocco Poppiano|marzocco-di-poppiano
+E88|IT|Masciarelli|masciarelli
+E88|IT|Michele Satta|michele-satta
+S19|CH|Moët & Chandon|moet-chandon
+E88|IT|Montenidoli|montenidoli
+S248|CH|Nicolas Feuillatte|nicolas-feuillatte
+S31|RH|Oratoire des Papes|clos-de-loratoire-des-papes
+S14|CH|Palmer & Co|palmer-co
+E88|IT|Pasqua|pasqua
+E88|IT|Petrolo|petrolo
+S40|CH|Philipponnat|philipponnat
+S64|RH|Pierre Amadieu|pierre-amadieu
+E88|IT|Planeta|planeta
+E88|IT|Podere Concori|podere-concori
+E88|IT|Podere Il Carnasciale|podere-il-carnasciale
+S51|CH|Pol Roger|pol-roger
+S54|RH|Rhonéa|rhonea
+E88|IT|Ridolfi|ridolfi
+E88|IT|Riecine|riecine
+S27|AV|Riedel|riedel
+T224|AV|Rouge aux Lèvres|rouge-aux-levres
+S87|CH|Ruinart|ruinart
+S277|AV|Savoir Faire|planet-design
+E88|IT|Scopone|scopone
+E88|IT|Serra Ferdinandea|serra-ferdinandea
+S270|SA|Sparkling Tea|220-grains
+S251|MO|Taylor's|quinta-and-vineyard-bottlers-vinhos
+S78|CH|Telmont|telmont
+E88|IT|Tenuta Di Bibbiano|tenuta-di-bibbiano
+E88|IT|Tenuta Fratini|tenuta-fratini
+E88|IT|Tenuta il quinto|tenuta-il-quinto
+E88|IT|Tenuta La Massa|tenuta-la-massa
+E88|IT|Terenzuola di Ivan Giuliani|21598
+S281|PR|The New Wave Company|the-new-wave-company
+S265|MO|Tsinandali Estate|tsinandali-estate
+S7|CH|Veuve Clicquot|veuve-clicquot
+S246|CH|Veuve Fourny et Fils|veuve-fourny-et-fils
+E88|IT|Vie di Romans|vie-di-romans
+S247|MO|Vignavecchia|vigna-vecchia
+S45|BG|Vignerons des Terres Secrètes|vignerons-des-terres-secretes
+S83|BG|Vignobles & Vins Picard|prima-vinae
+S20|BX|Vignobles K|vignobles-k
+S269|BG|Vincent Couche|champagne-vincent-couche
+S256|RH|Xavier Vignon|xavier-vignon`;
+// Étoiles guide vert RVF 2026 (0 = cité sans étoile) ; [n,"note"] quand précision utile
+const ST={"ayala":1,"chateau-langoa-barton":[3,"Léoville Barton ; Langoa Barton : ★"],"bollinger":3,"champagne-bruno-paillard":1,"deutz":2,"champagne-drappier":[2,"promu au guide 2027"],"champagne-gosset":2,"champagne-jacquesson":3,"champagne-laurent-perrier":1,"champagne-a-r-lenoble":2,"champagne-louis-roederer":3,"champagne-mailly-grand-cru":1,"taittinger":1,"charles-heidsieck":2,"chateau-belair-monange":2,"chateau-beychevelle":2,"chateau-cantemerle":1,"chateau-climens":2,"chateau-coutet":3,"chateau-dauzac":1,"chateau-de-la-chaize":1,"chateau-de-pez":1,"chateau-de-sales":1,"chateau-giscours":2,"chateau-grand-corbin-despagne":1,"chateau-haut-bailly":3,"chateau-la-fleur-petrus":[3,"promu au guide 2027"],"chateau-lafon-rochet":1,"chateau-lascombes":1,"chateau-leoville-poyferre":2,"chateau-leoville-las-cases":4,"chateau-bouscasse":2,"chateau-pedesclaux":1,"chateau-pichon-baron":3,"chateau-pichon-longueville-comtesse-de-lalande":3,"chateau-suduiraut":3,"clos-des-reboussiers":1,"les-cailloux-vignobles-lucien-andre-brunel":2,"domaine-charles-joguet":2,"domaine-claude-riffault":1,"domaine-de-chevalier-2":2,"domaine-de-la-barroche":1,"domaine-de-terrebrune":3,"domaine-faiveley":1,"domaine-grosbois":1,"domaine-jeremie-huchet":1,"domaine-laroche":1,"frederic-magnien":1,"domaine-marcel-deiss":4,"domaine-marcel-richaud":2,"domaine-valentin-zusslin":2,"domaine-vincent-girardin":2,"domaine-weinbach":3,"domaines-ott":[1,"Clos Mireille"],"famille-isabel-ferrando":[2,"Domaine Saint-Préfert"],"la-chablisienne":1,"jean-marc-brocard":1,"moet-chandon":[1,"entré au guide 2027"],"philipponnat":3,"pol-roger":2,"ruinart":1,"veuve-clicquot":1,"veuve-fourny-et-fils":2,
+"bouchard-pere-et-fils":0,"cave-de-ribeauville":0,"lallier":0,"chateau-bellefont-belcier":0,"chateau-de-la-dauphine":0,"chateau-de-pressac":0,"chateau-boyd-cantenac":0,"domaine-belleville":0,"domaine-de-la-begude":0,"domaine-du-pelican":0,"edouard-delaunay":0,"famille-lieubeau":0,"joseph-drouhin":0,"joseph-perrier":0,"palmer-co":0};
+// Région (sélection italienne) ou pays (vins du monde)
+const SUB={"berlucchi":"Lombardie (Franciacorta)","caccia-al-piano":"Toscane (Bolgheri)","cantina-terlano":"Haut-Adige","madonna-delle-grazie":"Basilicate (Vulture)","castello-di-meleto":"Toscane (Chianti Classico)","ceretto":"Piémont","emiliano-falsini":"Toscane (Bolgheri)","fabrizio-dionisio":"Toscane (Cortona)","felsina":"Toscane (Chianti Classico)","franz-haas":"Haut-Adige","g-d-vajra":"Piémont (Barolo)","galardi-terra-di-lavoro":"Campanie","giacomo-fenocchio":"Piémont (Barolo)","girolamo-russo":"Sicile (Etna)","i-cacciagalli":"Campanie","la-ragose":"Vénétie (Valpolicella)","le-fraghe":"Vénétie (Bardolino)","livio-felluga":"Frioul","marjan-simcic":"Slovénie (Brda)","marzocco-di-poppiano":"Toscane (Montespertoli)","masciarelli":"Abruzzes","michele-satta":"Toscane (Bolgheri)","montenidoli":"Toscane (San Gimignano)","pasqua":"Vénétie","petrolo":"Toscane (Valdarno)","planeta":"Sicile","podere-concori":"Toscane (Garfagnana)","podere-il-carnasciale":"Toscane (Valdarno)","ridolfi":"Toscane (Montalcino)","riecine":"Toscane (Chianti Classico)","scopone":"Toscane (Montalcino)","serra-ferdinandea":"Sicile","tenuta-di-bibbiano":"Toscane (Chianti Classico)","tenuta-fratini":"Toscane (Bolgheri)","tenuta-il-quinto":"Toscane (Maremme)","tenuta-la-massa":"Toscane (Panzano)","21598":"Toscane (Colli di Luni)","vie-di-romans":"Frioul",
+"chateau-mercian":"Japon","chateau-mukhrani":"Géorgie","domaine-dameiyong":"Chine (Tibet)","domaine-des-glaciers":"Chine (Yunnan)","domaine-vicomte-noue-marinic":"Slovénie (Brda)","grahams":"Portugal (Porto)","tinghua-jiu":"Chine (spiritueux : baijiu, gin)","italie-zonin-1821":"Italie (Vénétie)","quinta-and-vineyard-bottlers-vinhos":"Portugal (Porto)","tsinandali-estate":"Géorgie","vigna-vecchia":"Italie (Vénétie)"};
+// Tre Bicchieri, guide Vini d'Italia 2027 du Gambero Rosso (vin primé)
+const GR={"castello-di-meleto":"Chianti Classico Gran Selezione Poggiarso 2022","montenidoli":"Vernaccia di San Gimignano Carato 2023","petrolo":"Valdarno di Sopra Sangiovese Bòggina A 2024","ridolfi":"Brunello di Montalcino 2021","21598":"Colli di Luni Vermentino Sup. Fosso di Corsano 2025","ceretto":"Barbaresco Gallina 2023","g-d-vajra":"Barolo Ravera 2022","giacomo-fenocchio":"Barolo Castellero 2022","cantina-terlano":"Pinot Bianco Vorberg Riserva 2023","franz-haas":"Pinot Nero Schweizer 2022","masciarelli":"Montepulciano d'Abruzzo Marina Cvetic Riserva 2022","girolamo-russo":"Etna Rosso Calderara Sottana 2024","planeta":"Noto Santa Cecilia 2023","berlucchi":"Franciacorta Vintage Nature Blanc de Blancs 2019"};
+// Régions dont la liste 2027 n'a pas été trouvée : Tre Bicchieri de l'édition 2026
+const GR26={"pasqua":"Amarone della Valpolicella Cl. Terre di Cariano Cecilia Beretta Riserva 2018","le-fraghe":"Traccia di Bianco 2023","livio-felluga":"Rosazzo Terre Alte 2022","vie-di-romans":"Friuli Isonzo Chardonnay Vie di Romans 2023","marjan-simcic":"Brda Rebula Opoka Medana Jama Cru 2022"};
+// Position des stands (plan officiel PLAN-HAR-VDEF.pdf, y vers le bas)
+const POS={"1":[551,682],"60":[267,767],"59":[258,787],"50":[331,767],"53":[311,743],"54":[311,767],"62":[257,722],"25":[441,683],"22":[533,735],"52":[321,722],"51":[331,743],"49":[322,787],"6":[540,907],"16":[533,794],"88":[74,717],"79":[106,766],"64":[254,682],"63":[286,682],"204":[438,406],"203":[460,417],"200":[531,417],"201":[554,406],"205":[406,407],"23":[553,727],"61":[267,741],"65":[248,741],"26":[401,683],"21":[553,746],"20":[578,746],"12":[565,841],"10":[545,852],"7":[586,852],"8":[565,862],"24":[578,727],"19":[597,736],"66":[248,767],"76":[147,682],"57":[289,906],"45":[394,906],"70":[251,906],"83":[173,906],"202":[595,406],"14":[579,803],"15":[554,803],"18":[578,783],"13":[598,794],"17":[553,783],"30":[390,735],"36":[390,794],"29":[410,727],"31":[410,746],"32":[436,746],"40":[436,841],"43":[410,862],"42":[390,852],"41":[410,841],"39":[456,852],"44":[436,862],"28":[435,727],"27":[455,736],"38":[437,803],"37":[411,803],"34":[436,783],"33":[456,794],"35":[410,783],"73":[208,767],"72":[199,787],"75":[198,722],"74":[208,741],"77":[188,741],"78":[188,767],"84":[136,863],"85":[136,838],"80":[146,819],"81":[156,838],"82":[156,863],"306":[413,527],"305":[433,538],"304":[465,545],"303":[529,546],"302":[559,537],"301":[583,526],"312":[583,577],"311":[558,587],"310":[532,591],"309":[462,591],"308":[435,587],"307":[409,578],"267":[622,259],"238":[622,327],"237":[622,357],"274":[498,156],"279":[486,137],"275":[507,137],"278":[486,111],"276":[507,111],"252":[431,239],"256":[430,174],"253":[419,220],"258":[439,220],"254":[419,195],"257":[439,195],"261":[569,239],"264":[568,174],"262":[558,220],"266":[578,220],"263":[558,195],"265":[578,195],"270":[568,110],"273":[557,133],"269":[578,133],"281":[431,110],"285":[420,133],"280":[441,133],"271":[571,52],"272":[546,52],"277":[497,57],"282":[449,52],"283":[423,52],"251":[375,259],"206":[376,340],"255":[373,165],"284":[373,117],"223":[519,366],"231":[585,337],"222":[519,351],"230":[585,351],"229":[585,367],"207":[411,337],"208":[411,351],"216":[477,350],"216 bis":[466,337],"209":[411,367],"215":[477,364],"220":[430,325],"221":[414,325],"210":[414,377],"212":[446,377],"214":[478,377],"211":[430,377],"213":[462,377],"218":[462,325],"219":[446,325],"217":[478,325],"235":[537,325],"236":[521,325],"224":[524,377],"226":[551,377],"228":[576,377],"222 bis":[519,337],"225":[537,377],"227":[564,377],"233":[569,325],"234":[553,325],"232":[585,325],"247":[427,295],"249":[427,275],"246":[451,295],"250":[451,275],"245":[474,285],"241":[539,295],"243":[539,275],"240":[564,295],"244":[564,275],"242":[519,285],"239":[585,285],"248":[404,285],"260":[495,234],"259":[495,201],"2":[646,691],"5":[688,861],"4":[688,794],"3":[705,729],"87":[82,829],"86":[82,854],"47":[313,863],"48":[321,844],"46":[332,863],"58":[250,863],"55":[259,844],"56":[269,863],"69":[205,863],"67":[204,823],"68":[214,843],"71":[195,842],"268":[620,81],"300":[593,627]};
+const KIND={S:"Stand",T:"Table",E:"Espace"};
+const X=RAW.split("\n").map(l=>{const[s,r,n,f]=l.split("|");const num=parseInt(s.slice(1))||9999;
+  const sv=ST[f],star=sv===undefined?-1:(Array.isArray(sv)?sv[0]:sv),note=Array.isArray(sv)?sv[1]:'';
+  const loc0=s.slice(1),pk=POS[loc0]?loc0:(POS[String(parseInt(loc0))]?String(parseInt(loc0)):"");
+  return{id:f,pk,star,note,sub:SUB[f]||"",gr:GR[f]||GR26[f]||"",grY:GR[f]?2027:2026,name:n,reg:r,kind:KIND[s[0]]||"",loc:s.slice(1),num,key:(n+" "+REG[r]+" "+(SUB[f]||"")+" "+s.slice(1)).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={picks:{},seen:{}}, view="all", reg="", q="", sort="stand", F={p1:false,p2:false,star:false,cite:false,gr:false};
+const LS="gt26-selection";
+try{if(!localStorage.getItem(LS))localStorage.setItem(LS,JSON.stringify({picks:{"cantina-terlano":1,"ceretto":1,"champagne-bruno-paillard":1,"champagne-drappier":1,"champagne-jacquesson":1,"domaine-bertagna":2,"domaine-des-perdrix":1,"domaine-faiveley":2,"domaine-marcel-deiss":2,"domaine-valentin-zusslin":1,"domaine-vincent-girardin":1,"domaine-weinbach":2,"franz-haas":1,"g-d-vajra":1,"giacomo-fenocchio":1,"girolamo-russo":1,"la-chablisienne":2},seen:{},updated:""}))}catch(e){}let localTs="",touched=false,loaded=false,ts0="";const ops=[];
+try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v&&v.picks){st={picks:v.picks||{},seen:v.seen||{}};localTs=v.updated||"";ts0=localTs}}catch(e){}
+
+// persistance partagée (base de l'artefact), repli local
+let ref=null,dirty=false,writing=false;
+async function flush(){if(!ref||writing||!dirty)return;writing=true;dirty=false;
+  try{await ref.set({picks:st.picks,seen:st.seen,updated:localTs||new Date().toISOString()});window.__sync="sélection synchronisée"}
+  catch(e){window.__sync="enregistrement local (synchro indisponible)"}
+  writing=false;if(dirty)flush()}
+function save(){touched=true;localTs=new Date().toISOString();try{localStorage.setItem(LS,JSON.stringify({picks:st.picks,seen:st.seen,updated:localTs}))}catch(e){} dirty=true;flush()}
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use("db");if(!db)return;
+  ref=db.doc("selection/main");const snap=await ref.get();
+  let d=snap&&(typeof snap.data==="function"?snap.data():(snap.data!==undefined?snap.data:snap));
+  // base plus récente que l'état local à l'ouverture : on part de la base, puis on rejoue les clics faits entre-temps
+  loaded=true;
+  if(d&&d.picks&&String(d.updated||"")>=ts0){st={picks:Object.assign({},d.picks),seen:Object.assign({},d.seen)};ops.forEach(f=>f());
+    if(!touched)localTs=d.updated||"";
+    try{localStorage.setItem(LS,JSON.stringify({picks:st.picks,seen:st.seen,updated:localTs}))}catch(e){} render()}
+  if(touched||!(d&&d.picks)&&Object.keys(st.picks).length||(d&&d.picks&&String(d.updated||"")<ts0)){dirty=true;flush()}
+  const again=async()=>{if(document.visibilityState!=="visible"||dirty||writing)return;
+    try{const s2=await ref.get();const d2=s2&&(typeof s2.data==="function"?s2.data():(s2.data!==undefined?s2.data:s2));
+      if(d2&&d2.picks&&!dirty&&!writing&&String(d2.updated||"")>localTs){st={picks:Object.assign({},d2.picks),seen:Object.assign({},d2.seen)};localTs=d2.updated;
+        try{localStorage.setItem(LS,JSON.stringify({picks:st.picks,seen:st.seen,updated:localTs}))}catch(e){} render()}}catch(e){}};
+  document.addEventListener("visibilitychange",again);setInterval(again,8000);
+  window.__sync="sélection synchronisée"}catch(e){}})();
+
+function row(x,sel){const p=st.picks[x.id]||0,seen=!!st.seen[x.id];
+  return `<div class="row ${p?"p"+p:""} ${sel&&seen?"seen":""}">
+  <div class="stand"><b>${esc(x.loc||"·")}</b><span>${esc(x.kind)}</span></div>
+  <div class="info"><a class="nm" href="https://www.grandtasting.com/portfolio/${esc(x.id)}/" target="_blank" rel="noopener">${esc(x.name)}</a><span class="rg">${x.reg==="IT"&&x.sub?esc(x.sub):esc(REG[x.reg])+(x.sub?" · "+esc(x.sub):"")}</span>${x.gr?`<span class="rvf">Gambero Rosso ${x.grY} : Tre Bicchieri · ${esc(x.gr)}</span>`:""}${x.star>0?`<span class="rvf">${"★".repeat(x.star)} RVF${x.note?" · "+esc(x.note):""}</span>`:x.star===0?`<span class="rvf">RVF</span>`:""}</div>
+  <div class="btns">${sel?`<button class="b ${seen?"onv":""}" data-a="v" data-id="${esc(x.id)}" aria-label="Marquer comme vu">✓</button>`:""}
+  <button class="b ${p===1?"on1":""}" data-a="1" data-id="${esc(x.id)}" aria-pressed="${p===1}">P1</button>
+  <button class="b ${p===2?"on2":""}" data-a="2" data-id="${esc(x.id)}" aria-pressed="${p===2}">P2</button></div></div>`}
+const byStand=(a,b)=>a.num-b.num||a.name.localeCompare(b.name,"fr");
+// ---- Plan et parcours ----
+let pz=1,pmode="all",psel="";
+// Grille des zones praticables (cellules de 8 unités), extraite du plan officiel : 1 = allée, 0 = stand, mur ou cloison
+const GRID="AAAAAAAAAAAAAAAAAAAA|AAAAAAAAAAAAAAAAAAAA|AAAAAAAAAAAAAAAAAAAA|AAAAAAAAAAAAAAAAAAAA|AAAAAAAAAAAAAAAAAAAA|AAAAAAAH4DBAfgAAAAAA|AAAAAAAH4DnA/gAAAAAA|AAAAAAAH4DnAfgAAAAAA|AAAAAAAH/////gAAAAAA|AAAAAAAH//B/9AAAAAAA|AAAAAAAH////9AAAAAAA|AAAAAAAH////9AAAAAAA|AAAAAAAH+eB99AAAAAAA|AAAAAAAA8PD49AAAAAAA|AAAAAAAA4HDwNAAAAAAA|AAAAAAAA4GBwNAAAAAAA|AAAAAAAA4HDwNAAAAAAA|AAAAAAAH4HDwNAAAAAAA|AAAAAAAH4GBwNAAAAAAA|AAAAAAAA//H/9AAAAAAA|AAAAAAAA8fv89AAAAAAA|AAAAAAAA4P34dAAAAAAA|AAAAAAAA4EBwNAAAAAAA|AAAAAAAH4EBwNAAAAAAA|AAAAAAAH4EBwMAAAAAAA|AAAAAAAH4EBwPgAAAAAA|AAAAAAAH4EBwPgAAAAAA|AAAAAAAH4EBwPgAAAAAA|AAAAAAAH4EBwPgAAAAAA|AAAAAAAH4GBwPgAAAAAA|AAAAAAAA8PD4cAAAAAAA|AAAAAAAA+fn88AAAAAAA|AAAAAAAA////8AAAAAAA|AAAAAAAAwB8AcAAAAAAA|AAAAAAAHgAYAHgAAAAAA|AAAAAAAHAAQAHv//////|AAH///gHgAYAHv//////|AAH///gHwA8APv//////|AAH///gH4D+Afv//////|AAH///gH////8PD/////|AAH///gA4AcAMPb/////|AAH///gAwAYAEPb/////|AAH///8AwAYAEPb/////|AAH///8AwAYAEAT/////|AAH///8AwAYAEAX/////|AAH/////wAYAEB3/////|AAH/////wAYAEA3/////|AAH/////4AcAfg3/////|AAH///4H/////g3/////|AAH///4HgH/hDg3/////|AAH///4HgD/DDg0/////|AAH///4HgB+BDgwAAD//|AAH///4GAA8AAAwAAB//|AAH///4GAB+AAAwAAB//|AAH///4GAD/AABwAAA//|AAH///4GAB+AAB/AAA//|AAH///4G/9+/8B/4AAf/|AAH///4G/9+/8B/4AAf/|AAH///4G/9+/8B/4AAD/|AAH///4GHx+PwB/4AAB/|AAH///4H///////4AAA/|AAH///4H///////4AAAf|AAH///4H///////4AAAP|AAH///4H///////4AAAP|AAH///4H/////////8AP|AAH///4H5///P////+Af|AAH///4H5//5P////+A/|AAH/////+Z+Z//////B/|AAEf//H//5+f//////D/|AAEf//H//////D////n/|AAH//////////D/////8|AAH/////z///P//////8|AAAAf//+z///P//////8|AAAAf+H++J+J//////n/|AAAAf+H+/5+P//////D/|AAAAf+H+/////////+Z/|AAAAf+/+//////////w/|AAAAf//+AP/+AA7///kf|AAAAf//+AB+AP/7////P|AAAAf////B+AAAAH///n|AAAAf////9+AAAAAAADz|AAAAf////8+AAAAAAAAB|AAAAf////++AAAAAAAAA|AAAAf////++AAAAAAAAA|AAAAfAAAAA8AAAAAAAAA|f/+H/AP/CH/h/B+AAAAA|f/+H/AP/a3/h/1+AAAAA|f/+//////////9+AAAAA|f///f35///////8AAAAA|fz/+Pjw/gH/gH/4AAAAA|f/+8HBgfAD/AD/wAAAAA|f/+8CBgeAB+AB/gAAAAA|f/+8DDw+AB+AB/wAAAAA|f/+8D3w/AD/AD/4AAAAA|AEA8C1gfgH/gH/+AAAAA|f+P8DDw///////+AAAAA|f+P8DDw/gP/gP+AAAAAA|f+D8CBgfAP/AH+AAAAAA|f//8HBweAD+AD+AAAAAA|f//+Pj4+AB+AB+AAAAAA|f//f////AD+AD+AAAAAA|fw+Pn///AH/AH+AAAAAA|fw8HD////////+AAAAAA|fw4GB/9///////+AAAAA|fw4OBj4/AH/wP/+AAAAA|fw4OBBweAD/gH+8AAAAA|fw4GABgeAB/AH+8AAAAA|fw4OBBgeAD/gH+sAAAAA|fw4PDBgfAH/wP+8AAAAA|P/4HmBgfgP/4f+8AAAAA|P////////////+AAAAAA|P/////////////+AAAAA|P//g+AP+H/+H//+AAAAA|P//4+AP/H/+H//+AAAAA|AAAAAAAAAAAAAAAAAAAA|AAAAAAAAAAAAAAAAAAAA".split("|"),CW=120,CH=116,CS=8,ENT=[900,575];
+const FREE=new Uint8Array(CW*CH);GRID.forEach((r,y)=>{const s=atob(r);for(let x=0;x<CW;x++)if(s.charCodeAt(x>>3)&(128>>(x&7)))FREE[y*CW+x]=1});
+const cellOf=(x,y)=>{let bx=-1,bd=1e9;const cx0=Math.floor(x/CS),cy0=Math.floor(y/CS);
+  for(let cy=Math.max(0,cy0-6);cy<=Math.min(CH-1,cy0+6);cy++)for(let cx=Math.max(0,cx0-6);cx<=Math.min(CW-1,cx0+6);cx++){if(!FREE[cy*CW+cx])continue;const d=Math.hypot(cx*CS+4-x,cy*CS+4-y);if(d<bd){bd=d;bx=cy*CW+cx}}return bx};
+function bfs(src){const dist=new Int32Array(CW*CH).fill(-1),par=new Int32Array(CW*CH).fill(-1);if(src<0)return{dist,par};const q=[src];dist[src]=0;let qi=0;
+  while(qi<q.length){const c=q[qi++],x=c%CW,y=(c-x)/CW;const nb=[x+1<CW?c+1:-1,x>0?c-1:-1,y+1<CH?c+CW:-1,y>0?c-CW:-1];
+    for(const k of nb){if(k>=0&&FREE[k]&&dist[k]<0){dist[k]=dist[c]+1;par[k]=c;q.push(k)}}}return{dist,par}}
+const cc=c=>[(c%CW)*CS+4,Math.floor(c/CW)*CS+4];
+function clear(a,b){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3);for(let i=0;i<=n;i++){const x=a[0]+(b[0]-a[0])*i/n,y=a[1]+(b[1]-a[1])*i/n;
+    for(const[dx,dy]of[[0,0],[3,0],[-3,0],[0,3],[0,-3]]){const cx=Math.floor((x+dx)/CS),cy=Math.floor((y+dy)/CS);if(cx<0||cy<0||cx>=CW||cy>=CH||!FREE[cy*CW+cx])return false}}return true}
+function pathTo(B,dst){const cells=[];let c=dst;while(c>=0){cells.push(c);c=B.par[c]}cells.reverse();const pts=cells.map(cc);if(pts.length<3)return pts;
+  const out=[pts[0]];let i=0;while(i<pts.length-1){let j=pts.length-1;while(j>i+1&&!clear(pts[i],pts[j]))j--;out.push(pts[j]);i=j}return out}
+// ordre de visite : plus proche voisin puis 2-opt, sur les distances de marche réelles
+function plan(todo){const nodes=[{c:cellOf(ENT[0],ENT[1])},...todo.map(s=>({s,c:cellOf(s.x,s.y)}))],B=nodes.map(n=>bfs(n.c));
+  const D=(i,j)=>{const d=B[i].dist[nodes[j].c];return d<0?1e6:d};let ord=[],rem=todo.map((_,i)=>i+1),cur=0;
+  while(rem.length){let bi=0;rem.forEach((r,i)=>{if(D(cur,r)<D(cur,rem[bi]))bi=i});cur=rem.splice(bi,1)[0];ord.push(cur)}
+  let imp=true,g=0;const at=i=>i<0?0:ord[i];
+  while(imp&&g++<60){imp=false;for(let i=0;i<ord.length-1;i++)for(let j=i+1;j<ord.length;j++){const a=at(i-1),b=at(i),c=at(j),d=j+1<ord.length?at(j+1):-1;
+    const before=D(a,b)+(d<0?0:D(c,d)),after=D(a,c)+(d<0?0:D(b,d));if(after<before){ord.splice(i,j-i+1,...ord.slice(i,j+1).reverse());imp=true}}}
+  let line=[],prev=0,len=0;for(const k of ord){const seg=pathTo(B[prev],nodes[k].c);len+=D(prev,k);line.push(...(line.length?seg.slice(1):seg));prev=k}
+  return{seq:ord.map(k=>nodes[k].s),line,len:len*CS}}
+let FLOOR="";function floor(){if(FLOOR)return FLOOR;let d="";for(let y=0;y<CH;y++){let x=0;while(x<CW){if(FREE[y*CW+x]&&x<100){let e=x;while(e<CW&&e<100&&FREE[y*CW+e])e++;d+=`M${x*CS} ${y*CS}h${(e-x)*CS}v${CS}h${-(e-x)*CS}z`;x=e}else x++}}return FLOOR=d}
+function stops(){const m={};for(const x of X){const p=st.picks[x.id];if(!p||!x.pk)continue;const k=x.pk;
+    if(!m[k])m[k]={k,x:POS[k][0],y:POS[k][1],n:parseInt(k),label:(x.kind==="Table"?"Table ":x.kind==="Espace"?"Espace ":"Stand ")+k,items:[],prio:9,seen:true};
+    m[k].items.push(x);m[k].prio=Math.min(m[k].prio,p);if(!st.seen[x.id])m[k].seen=false}
+  return Object.values(m)}
+function planHTML(){const all=stops(),noPos=X.filter(x=>st.picks[x.id]&&!x.pk);
+  if(!all.length&&!noPos.length)return `<div class="empty">Aucun exposant sélectionné. Cochez P1 ou P2 dans l'onglet Exposants.</div>`;
+  const todo=all.filter(s=>!s.seen&&(pmode==="all"||s.prio===1));
+  const R=plan(todo),seq=R.seq,line=R.line,mkz=(window.innerWidth<600?1.9:1)/Math.sqrt(pz);
+  const ord={};seq.forEach((s,i)=>ord[s.k]=i+1);
+  const sel=new Set(all.map(s=>s.k));
+  let g=`<path d="${floor()}" class="hall"/>
+  <text x="497" y="30" class="zl" text-anchor="middle">CARREFOUR DES GRANDS CRUS</text><text x="210" y="440" class="zl s" text-anchor="middle">MASTERCLASS</text><text x="500" y="583" class="zl s" text-anchor="middle">PARADIS</text><text x="356" y="938" class="zl" text-anchor="middle">PLACE DES GRANDS VINS</text>
+  <text x="76" y="702" class="zl s">Italie (88)</text><text x="760" y="560" class="zl s" text-anchor="middle">ENTRÉE</text><path d="M790 575h-28m8-7l-9 7 9 7" class="arr"/>`;
+  for(const k in POS){if(sel.has(k))continue;const[x,y]=POS[k];g+=`<g data-k="${esc(k)}" class="st ${psel===k?"sel":""}"><circle cx="${x}" cy="${y}" r="10" class="hit"/><circle cx="${x}" cy="${y}" r="2.2" class="dot"/><text x="${x}" y="${y-4}" class="dn" text-anchor="middle">${esc(k)}</text></g>`}
+  if(line.length>1)g+=`<polyline points="${line.map(p=>p.join(",")).join(" ")}" class="route"/>`;
+  for(const s of all){const off=!ord[s.k];g+=`<g data-k="${esc(s.k)}" class="mk ${s.seen?"seen":"p"+s.prio} ${off&&!s.seen?"off":""} ${psel===s.k?"sel":""}"><circle cx="${s.x}" cy="${s.y}" r="${10*mkz}"/><text x="${s.x}" y="${s.y+3.2*mkz}" style="font-size:${9*mkz}px" text-anchor="middle">${ord[s.k]||(s.seen?"✓":"·")}</text></g>`}
+  const li=s=>`<div class="row p${s.prio} ${s.seen?"seen":""} ${psel===s.k?"hl":""}" id="stop-${esc(s.k).replace(/\s/g,"_")}"><div class="stand"><b>${ord[s.k]||"✓"}</b><span>étape</span></div>
+    <div class="info"><span class="nm">${esc(s.label)}</span>${s.items.map(x=>`<span class="rg" style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)">${esc(x.name)} <span class="bd b${st.picks[x.id]}">P${st.picks[x.id]}</span>${x.star>0?` <span style="color:var(--p2)">${"★".repeat(x.star)}</span>`:""}</span>`).join("")}</div>
+    <div class="btns"><button class="b ${s.seen?"onv":""}" data-stop="${esc(s.k)}" aria-label="Marquer comme vu">✓</button></div></div>`;
+  const done=all.filter(s=>s.seen),later=all.filter(s=>!s.seen&&!ord[s.k]);
+  const here=psel?X.filter(x=>x.pk===psel):[];
+  const panel=psel?`<div class="pick"><div class="grp" style="margin-top:8px">Emplacement ${esc(psel)}<button class="lnk" data-close="1" style="margin-left:auto">Fermer</button></div>${here.map(x=>row(x,false)).join("")||`<p class="count">Aucun exposant référencé à cet emplacement.</p>`}</div>`:"";
+  return `<div class="bar"><div class="seg"><button data-pm="all" aria-pressed="${pmode==="all"}">P1 + P2</button><button data-pm="p1" aria-pressed="${pmode==="p1"}">P1 seulement</button></div><div class="seg"><button data-z="-1" class="zb" aria-label="Dézoomer">−</button><button data-z="1" class="zb" aria-label="Zoomer">+</button></div></div>
+  <div class="planwrap"><svg viewBox="-10 10 820 940" style="width:${pz*100}%" xmlns="http://www.w3.org/2000/svg">${g}</svg></div>${panel}
+  <p class="count">Touchez un stand pour cocher ou décocher P1 / P2 : le parcours se recalcule aussitôt. ${seq.length} étape${seq.length>1?"s":""} restante${seq.length>1?"s":""} · le numéro dans chaque pastille est l'ordre de passage · le tracé suit les allées du plan officiel</p>
+  ${seq.map(li).join("")}${later.length?`<div class="grp">Hors parcours (P2)</div>`+later.map(li).join(""):""}${done.length?`<div class="grp">Déjà vus</div>`+done.map(li).join(""):""}
+  ${noPos.length?`<p class="count">Sans emplacement sur le plan : ${noPos.map(x=>esc(x.name)).join(", ")}</p>`:""}`}
+function render(){const n1=X.filter(x=>st.picks[x.id]===1).length,n2=X.filter(x=>st.picks[x.id]===2).length;
+  $("tSel").textContent=`Ma sélection (${n1+n2})`;
+  const c1=document.querySelector('.chip[data-f="p1"]'),c2=document.querySelector('.chip[data-f="p2"]');if(c1)c1.textContent=`P1 (${n1})`;if(c2)c2.textContent=`P2 (${n2})`;
+  $("tAll").setAttribute("aria-pressed",view==="all");$("tPlan").setAttribute("aria-pressed",view==="plan");$("tSel").setAttribute("aria-pressed",view==="sel");
+  $("filters").style.display=view==="all"?"":"none";
+  let h="";
+  if(view==="all"){const nq=q.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+    let L=X.filter(x=>(!reg||x.reg===reg)&&(!nq||x.key.includes(nq))&&((!F.p1&&!F.p2)||(F.p1&&st.picks[x.id]===1)||(F.p2&&st.picks[x.id]===2))&&((!F.star&&!F.cite&&!F.gr)||(F.star&&x.star>0)||(F.cite&&x.star===0)||(F.gr&&x.gr)));if(F.star&&!F.cite&&!F.gr)L=L.slice().sort((a,b)=>b.star-a.star||a.name.localeCompare(b.name,'fr'));
+    h=`<p class="count">${L.length} exposant${L.length>1?"s":""} · P1 : ${n1} · P2 : ${n2}</p>`+(L.map(x=>row(x,false)).join("")||`<div class="empty">Aucun exposant ne correspond.</div>`)}
+  else if(view==="plan")h=planHTML();
+  else{const S=X.filter(x=>st.picks[x.id]);
+    if(!S.length)h=`<div class="empty">Aucun exposant sélectionné. Dans l'onglet Exposants, touchez P1 ou P2.</div>`;
+    else{const left=S.filter(x=>!st.seen[x.id]).length;
+      h=`<div class="bar"><span class="count">${left} à voir sur ${S.length}</span><div class="seg"><button data-s="stand" aria-pressed="${sort==="stand"}">Par priorité</button><button data-s="route" aria-pressed="${sort==="route"}">Par n° de stand</button></div></div>`;
+      if(sort==="route")h+=S.slice().sort(byStand).map(x=>row(x,true)).join("");
+      else for(const p of[1,2]){const G=S.filter(x=>st.picks[x.id]===p).sort(byStand);
+        if(G.length)h+=`<div class="grp"><span class="dot" style="background:var(--p${p})"></span>Priorité ${p} (${G.length})</div>`+G.map(x=>row(x,true)).join("")}
+      h+=`<p style="text-align:center"><button class="lnk" id="copy">Copier la liste</button><button class="lnk" id="reset">Tout effacer</button></p>`}}
+  const pw=document.querySelector(".planwrap"),sl=pw?pw.scrollLeft:0,stp=pw?pw.scrollTop:0;
+  $("list").innerHTML=h;
+  const pw2=document.querySelector(".planwrap");if(pw2&&pw){pw2.scrollLeft=sl;pw2.scrollTop=stp}}
+$("chips").innerHTML=`<button class="chip" data-f="p1" aria-pressed="false">P1</button><button class="chip" data-f="p2" aria-pressed="false">P2</button><button class="chip" data-f="star" aria-pressed="false">★ Étoilés RVF (${X.filter(x=>x.star>0).length})</button><button class="chip" data-f="cite" aria-pressed="false">Cités RVF (${X.filter(x=>x.star===0).length})</button><button class="chip" data-f="gr" aria-pressed="false">Tre Bicchieri (${X.filter(x=>x.gr).length})</button><button class="chip" data-r="" aria-pressed="true">Toutes</button>`+ORDER.map(r=>`<button class="chip" data-r="${r}" aria-pressed="false">${esc(REG[r])} (${X.filter(x=>x.reg===r).length})</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+  if(b.dataset.f){const f=b.dataset.f;F[f]=!F[f];b.setAttribute("aria-pressed",F[f]);render();window.scrollTo(0,0);return}
+  reg=b.dataset.r;document.querySelectorAll(".chip[data-r]").forEach(c=>c.setAttribute("aria-pressed",c===b));render();window.scrollTo(0,0)});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("tAll").onclick=()=>{view="all";render();window.scrollTo(0,0)};
+$("tPlan").onclick=()=>{view="plan";render();window.scrollTo(0,0)};
+$("tSel").onclick=()=>{view="sel";render();window.scrollTo(0,0)};
+let armed=false;
+$("list").addEventListener("click",async e=>{const mk=e.target.closest("[data-k]");
+  if(mk){psel=psel===mk.dataset.k?"":mk.dataset.k;render();const el=document.querySelector(".pick");if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.close){psel="";render();return}
+  if(b.dataset.pm){pmode=b.dataset.pm;render();return}
+  if(b.dataset.z){pz=Math.max(1,Math.min(4,pz+(+b.dataset.z)*0.75));render();return}
+  if(b.dataset.stop){const s=stops().find(s=>s.k===b.dataset.stop);if(s){const v=!s.seen;for(const x of s.items){if(v)st.seen[x.id]=true;else delete st.seen[x.id]}save();render()}return}
+  if(b.dataset.s){sort=b.dataset.s;render();return}
+  if(b.id==="reset"){if(!armed){armed=true;b.textContent="Confirmer l'effacement";return}armed=false;st={picks:{},seen:{}};save();render();return}
+  if(b.id==="copy"){const S=X.filter(x=>st.picks[x.id]).sort((a,c)=>st.picks[a.id]-st.picks[c.id]||byStand(a,c));
+    const t=S.map(x=>`P${st.picks[x.id]} · ${x.kind} ${x.loc} · ${x.name} (${REG[x.reg]})`).join("\n");
+    try{await navigator.clipboard.writeText(t);b.textContent="Liste copiée"}catch(err){b.textContent="Copie impossible"}return}
+  const id=b.dataset.id,a=b.dataset.a;if(!id)return;
+  const want=a==="v"?!st.seen[id]:(st.picks[id]===+a?0:+a);
+  const op=()=>{if(a==="v"){if(want)st.seen[id]=true;else delete st.seen[id]}
+    else if(want)st.picks[id]=want;else{delete st.picks[id];delete st.seen[id]}};
+  op();if(!loaded)ops.push(op);save();render()});
+render();
+</script>
+</body>
+</html>
